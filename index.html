@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>LI/LE Quick Finder</title>
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+<header class="top">
+  <h1>LI/LE Quick Finder</h1>
+  <p class="sub">Reference finder for the License Instructor/Examiner course. Search runs on your phone. Nothing is sent anywhere.</p>
+</header>
+
+<main>
+  <section class="card" id="search-card">
+    <label for="q" class="lbl">Paste a question (and the answer choices if you have them)</label>
+    <textarea id="q" rows="4" placeholder="Example: Who is the primary advisor to the battalion commander? Master driver, master driver manager, license instructor, license examiner"></textarea>
+    <div class="row">
+      <button id="go" class="btn primary" type="button">Find it</button>
+      <button id="clear" class="btn" type="button">Clear</button>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Filter by publication">
+      <button class="chip on" data-pub="all" type="button">All</button>
+      <button class="chip" data-pub="0" type="button">AR 600-55</button>
+      <button class="chip" data-pub="1" type="button">AR 385-10</button>
+      <button class="chip" data-pub="2" type="button">TC 21-305-20</button>
+      <button class="chip" data-pub="3" type="button">TC 21-306</button>
+      <button class="chip" data-pub="4" type="button">TC 7-21.13</button>
+    </div>
+  </section>
+
+  <p id="status" class="status">Loading references...</p>
+
+  <section id="choice-box" class="card choice" hidden></section>
+
+  <section id="results" aria-live="polite"></section>
+
+  <section class="card">
+    <details>
+      <summary><strong>Which reg covers...</strong></summary>
+      <table class="quick">
+        <tbody>
+          <tr><td>Army Safety Program (Army Safety and Occupational Health Program)</td><td>AR 385-10</td></tr>
+          <tr><td>Motor vehicle mishap prevention, ground guides, operator fatigue</td><td>AR 385-10, Chapter 13</td></tr>
+          <tr><td>Army Driver and Operator Standardization Program (selection, training, testing, licensing)</td><td>AR 600-55</td></tr>
+          <tr><td>License instructors, license examiners, master drivers</td><td>AR 600-55, Chapter 4</td></tr>
+          <tr><td>Driver or operator selection</td><td>AR 600-55, Chapter 3</td></tr>
+          <tr><td>Night vision device (NVD) training</td><td>AR 600-55, Chapter 8</td></tr>
+          <tr><td>Manual for the Wheeled Vehicle Operator</td><td>TC 21-305-20</td></tr>
+          <tr><td>Tracked Combat Vehicle Driver Training</td><td>TC 21-306</td></tr>
+          <tr><td>The Soldier's Guide</td><td>TC 7-21.13</td></tr>
+        </tbody>
+      </table>
+    </details>
+  </section>
+
+  <section class="card">
+    <details>
+      <summary><strong>Chapter map</strong> (for "which chapter covers..." questions)</summary>
+      <div id="chapters"></div>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <p>Built from public Army publications (AR 600-55, AR 385-10, TC 21-305-20, TC 21-306, TC 7-21.13). Always verify against the official pub.</p>
+  <p class="note">Results come from keyword matching, not understanding. Check the paragraph shown before choosing an answer.</p>
+</footer>
+
+<script src="engine.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
